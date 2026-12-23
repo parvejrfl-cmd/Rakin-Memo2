@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মেসার্স রাকিন এন্টারপ্রাইস - ডিলার আর এফ এল প্লাষ্টিক লিমিটেড</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 15px;
+            color: #222;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #0d6efd;
+        }
+        .header p {
+            margin: 4px 0;
+            font-size: 13px;
+            color: #444;
+        }
+        .dealer-badge {
+            display: inline-block;
+            background: #0d6efd;
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px;
+            border: 1px solid #0d6efd;
+            background: #fff;
+            color: #0d6efd;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: #0d6efd;
+            color: #fff;
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: #333;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f8f9fa;
+        }
+        td input, td select {
+            width: 100%;
+            border: 1px solid #e0e0e0;
+            padding: 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            text-align: center;
+        }
+        td select.item-select {
+            text-align: left;
+        }
+        td input.rate {
+            background-color: #fff;
+            color: #111;
+            font-weight: bold;
+        }
+        .btn {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .btn-add { background: #198754; color: #fff; margin-top: 10px; }
+        .btn-save { background: #6610f2; color: #fff; }
+        .btn-del { background: #dc3545; color: #fff; padding: 5px 9px; font-size: 12px; }
+        .btn-print { background: #0d6efd; color: #fff; }
+        .btn-wa { background: #25D366; color: #fff; }
+        .btn-pic { background: #0dcaf0; color: #000; }
+        .btn-reset { background: #6c757d; color: #fff; }
+        .btn-csv { background: #0dcaf0; color: #000; }
+        .btn-admin { background: #fd7e14; color: #fff; }
+        .summary-box {
+            margin-top: 15px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .summary-table {
+            width: 100%;
+            max-width: 340px;
+        }
+        .summary-table td {
+            text-align: right;
+            font-weight: bold;
+        }
+        .summary-table input {
+            width: 120px;
+            text-align: right;
+            font-weight: bold;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        .footer-sign {
+            display: none;
+            margin-top: 40px;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .history-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .status-msg {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: #198754;
+            min-height: 18px;
+        }
+        .lock-box {
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+        .lock-box h3 {
+            margin-top: 0;
+            color: #0d6efd;
+        }
+        .admin-form {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+        .badge-unlock {
+            display: inline-block;
+            background: #198754;
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 6px;
+        }
+        .print-two-up-sheet {
+            display: none;
+        }
+        @page {
+            size: A4 portrait;
+            margin: 6mm;
+        }
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html, body {
+                background: #fff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            .container {
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+            .header, .tabs, .tab-panel, .no-print {
+                display: none !important;
+            }
+            .print-two-up-sheet {
+                display: block !important;
+                width: 100% !important;
+                position: static !important;
+                visibility: visible !important;
+            }
+            .memo-half {
+                width: 100%;
+                box-sizing: border-box;
+                border: 1px solid #0d6efd;
+                border-radius: 5px;
+                padding: 4mm 5mm;
+                margin-bottom: 3mm;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .cut-divider {
+                width: 100%;
+                border-top: 1.5px dashed #555;
+                margin: 2.5mm 0;
+                position: relative;
+                text-align: center;
+                font-size: 9px;
+                color: #555;
+                line-height: 1;
+            }
+            .cut-divider span {
+                background: #fff;
+                padding: 0 6px;
+                position: relative;
+                top: -6px;
+            }
+            .half-header {
+                text-align: center;
+                border-bottom: 1.5px solid #0d6efd;
+                padding-bottom: 3px;
+                margin-bottom: 4px;
+            }
+            .half-header h2 {
+                margin: 0;
+                font-size: 15px;
+                color: #0d6efd;
+            }
+            .half-header p {
+                margin: 1px 0;
+                font-size: 9.5px;
+                color: #333;
+            }
+            .half-meta {
+                display: grid;
+                grid-template-columns: 1.3fr 1fr 0.9fr;
+                gap: 2px 8px;
+                font-size: 9.5px;
+                margin-bottom: 4px;
+                background: #f8f9fa;
+                padding: 3px 6px;
+                border-radius: 4px;
+            }
+            .half-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 9.5px;
+                margin-top: 0;
+            }
+            .half-table th, .half-table td {
+                border: 1px solid #bbb;
+                padding: 2.5px 4px;
+            }
+            .half-table th {
+                background: #eef4ff;
+                font-size: 9.5px;
+            }
+            .half-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                gap: 10px;
+                margin-top: 4px;
+                font-size: 9.5px;
+            }
+            .half-signs {
+                display: flex;
+                gap: 16px;
+                font-size: 9px;
+                color: #333;
+                padding-bottom: 2px;
+            }
+            .half-summary {
+                width: 195px;
+                border-collapse: collapse;
+                font-size: 9.5px;
+                margin-top: 0;
+            }
+            .half-summary td {
+                border: 1px solid #bbb;
+                padding: 2px 5px;
+                text-align: right;
+            }
+            .half-summary td:first-child {
+                text-align: left;
+                font-weight: bold;
+            }
+        }
+    </style>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>মেসার্স রাকিন এন্টারপ্রাইস</h1>
+        <p>প্রোঃ মোঃ পারভেজ মোশারফ (রিপন) | মোবাঃ ০১৭৫০৬৪৫৩০৯</p>
+        <p>খলিলগঞ্জ বাজার, আর কে রোড, কুড়িগ্রাম সদর, কুড়িগ্রাম</p>
+        <div class="dealer-badge">ডিলার আর এফ এল প্লাষ্টিক লিমিটেড</div>
+    </div>
+
+    <div class="tabs no-print">
+        <button type="button" class="tab-btn active" id="tabMemoBtn" onclick="switchTab('memo')">নতুন মেমো (SR)</button>
+        <button type="button" class="tab-btn" id="tabHistoryBtn" onclick="switchTab('history')">সংরক্ষিত মেমো (<span id="savedCount">0</span>)</button>
+        <button type="button" class="tab-btn" id="tabAdminBtn" onclick="switchTab('admin')">প্রোডাক্ট (<span id="prodCount">0</span>) 🔒</button>
+    </div>
+
+    <!-- মেমো ট্যাব -->
+    <div id="memoPanel" class="tab-panel active">
+        <div class="grid">
+            <div class="field">
+                <label>গ্রুপ নাম</label>
+                <select id="groupSelect" onchange="refreshDropdowns()">
+                    <option value="All">All (সব গ্রুপ)</option>
+                    <option value="Pride">Pride</option>
+                    <option value="Pacific">Pacific</option>
+                    <option value="Prime">Prime</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>তারিখ</label>
+                <input type="date" id="memoDate">
+            </div>
+            <div class="field">
+                <label>কাস্টমার / দোকানের নাম (সার্চ বা ড্রপডাউন)</label>
+                <input type="text" id="customerName" list="customerList" placeholder="দোকানের নাম লিখুন বা সার্চ করুন" autocomplete="off" oninput="onCustomerSelectInput()">
+                <datalist id="customerList"></datalist>
+            </div>
+            <div class="field">
+                <label>কাস্টমারের মোবাইল নং</label>
+                <input type="text" id="customerPhone" placeholder="017xxxxxxxx">
+            </div>
+            <div class="field">
+                <label>ঠিকানা / বাজার</label>
+                <input type="text" id="customerAddress" placeholder="যেমন: ঘোগাদহ বাজার">
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 6%;">#</th>
+                    <th style="width: 44%;">পণ্য নির্বাচন করুন</th>
+                    <th style="width: 14%;">পরিমাণ</th>
+                    <th style="width: 15%;">দর (৳) — হাতে লিখুন</th>
+                    <th style="width: 15%;">মোট (৳)</th>
+                    <th class="no-print" style="width: 6%;">বাদ</th>
+                </tr>
+            </thead>
+            <tbody id="itemBody"></tbody>
+        </table>
+
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px;">
+            <button type="button" class="btn btn-add" style="margin-top:0;" onclick="addRow()">+ পণ্য যোগ করুন</button>
+            <input type="text" id="productSearchInput" placeholder="🔍 পণ্য সার্চ করুন (গ্রুপ অনুযায়ী)..." oninput="filterProductDropdowns()" style="flex:1; min-width:220px; padding:9px 12px; border:1px solid #0d6efd; border-radius:6px; font-size:14px;">
+            <button type="button" class="btn btn-reset" style="padding:9px 12px; font-size:13px;" onclick="clearProductSearch()">ক্লিয়ার</button>
+        </div>
+
+        <div class="summary-box">
+            <table class="summary-table">
+                <tr>
+                    <td>সর্বমোট বিল (৳):</td>
+                    <td id="subTotal">0.00</td>
+                </tr>
+                <tr>
+                    <td>ছাড় / ডিসকাউন্ট (৳):</td>
+                    <td><input type="number" id="discount" value="0" min="0" oninput="calculateTotal()"></td>
+                </tr>
+                <tr>
+                    <td>নিট বিল (৳):</td>
+                    <td id="netTotal">0.00</td>
+                </tr>
+                <tr>
+                    <td>আগের বাকি (৳):</td>
+                    <td><input type="number" id="prevDue" value="0" min="0" oninput="calculateTotal()"></td>
+                </tr>
+                <tr>
+                    <td>নগদ জমা (৳):</td>
+                    <td><input type="number" id="paidAmount" value="0" min="0" oninput="calculateTotal()"></td>
+                </tr>
+                <tr style="background:#f8f9fa; color:#d63384;">
+                    <td>মোট বাকি (৳):</td>
+                    <td id="grandDue">0.00</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="footer-sign">
+            <div>ক্রেতার স্বাক্ষর</div>
+            <div>গ্রুপ SR স্বাক্ষর</div>
+            <div>কর্তৃপক্ষের স্বাক্ষর</div>
+        </div>
+
+        <div class="actions no-print">
+            <button type="button" class="btn btn-save" onclick="saveMemo()">মেমো সেভ করুন</button>
+            <button type="button" class="btn btn-print" onclick="printMemoTwoUp()">প্রিন্ট (A4-এ ২টি)</button>
+            <button type="button" class="btn btn-pic" onclick="shareMemoPic()">মেমো পিক শেয়ার</button>
+            <button type="button" class="btn btn-wa" onclick="sendWhatsApp()">WhatsApp-এ পাঠান</button>
+            <button type="button" class="btn btn-reset" onclick="resetForm()">নতুন মেমো</button>
+        </div>
+        <div class="status-msg" id="statusMsg"></div>
+    </div>
+
+    <!-- সংরক্ষিত মেমো ট্যাব -->
+    <div id="historyPanel" class="tab-panel">
+        <div class="history-toolbar">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <select id="filterGroup" onchange="renderHistory()" style="padding:8px; border-radius:6px; border:1px solid #ccc;">
+                    <option value="">সব গ্রুপ</option>
+                    <option value="Pride">Pride</option>
+                    <option value="Pacific">Pacific</option>
+                    <option value="Prime">Prime</option>
+                </select>
+            </div>
+            <button type="button" class="btn btn-csv" onclick="exportMemosCSV()">Excel/CSV ডাউনলোড</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>তারিখ</th>
+                    <th>গ্রুপ</th>
+                    <th>কাস্টমার</th>
+                    <th>নিট বিল</th>
+                    <th>বাকি</th>
+                    <th>অ্যাকশন</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+        </table>
+    </div>
+
+    <!-- অ্যাডমিন প্রোডাক্ট আপলোড ট্যাব -->
+    <div id="adminPanel" class="tab-panel">
+        <div id="adminLockView" class="lock-box">
+            <h3>অ্যাডমিন লক</h3>
+            <p style="font-size:13px; color:#555;">এক্সেল/CSV থেকে প্রোডাক্ট আপলোড করতে পিন দিন।<br>(ডিফল্ট পিন: <b>1234</b>)</p>
+            <input type="password" id="adminPinInput" placeholder="পিন লিখুন" style="width:100%; padding:10px; font-size:16px; text-align:center; border:1px solid #ccc; border-radius:6px; margin-bottom:10px;" onkeydown="if(event.key==='Enter') unlockAdmin()">
+            <button type="button" class="btn btn-admin" style="width:100%;" onclick="unlockAdmin()">লগইন করুন</button>
+            <div id="pinError" style="color:#dc3545; font-size:13px; margin-top:8px;"></div>
+        </div>
+
+        <div id="adminContentView" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <h3 style="margin:0; color:#0d6efd;">প্রোডাক্ট আপলোড <span class="badge-unlock">আনলকড</span></h3>
+                <button type="button" class="btn btn-reset" onclick="lockAdmin()">লক করুন</button>
+            </div>
+
+            <div class="admin-form">
+                <p style="margin-top:0; font-size:13px;">
+                    সরাসরি <b>.xlsx / .xls</b> এক্সেল ফাইল অথবা <b>CSV</b> আপলোড করুন।<br>
+                    কলাম নিয়ম: <b>1ম কলাম = Group (Pride/Pacific/Prime)</b>, <b>2য় কলাম = Product Name</b> (গ্রুপ না দিলে নিচের সিলেক্ট করা গ্রুপ ধরবে)।
+                </p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+                    <select id="uploadDefaultGroup" style="padding:8px; border-radius:6px; border:1px solid #ccc;">
+                        <option value="Pride">ডিফল্ট গ্রুপ: Pride</option>
+                        <option value="Pacific">ডিফল্ট গ্রুপ: Pacific</option>
+                        <option value="Prime">ডিফল্ট গ্রুপ: Prime</option>
+                    </select>
+                    <input type="file" id="csvFileInput" accept=".xlsx,.xls,.csv,.txt" onchange="importProductsFile(event)">
+                    <button type="button" class="btn btn-csv" onclick="downloadSampleCSV()">স্যাম্পল CSV</button>
+                    <button type="button" class="btn btn-add" style="margin:0;" onclick="exportProductsCSV()">সব প্রোডাক্ট CSV</button>
+                    <button type="button" class="btn btn-save" onclick="exportProductsBackupJSON()">ব্যাকআপ JSON</button>
+                    <label class="btn btn-admin" style="margin:0; display:inline-block;">ব্যাকআপ রিস্টোর <input type="file" accept=".json" style="display:none;" onchange="importProductsBackupJSON(event)"></label>
+                    <button type="button" class="btn btn-del" onclick="clearAllProducts()">সব মুছুন</button>
+                </div>
+                <div class="status-msg" id="adminStatusMsg"></div>
+            </div>
+
+            <div class="admin-form" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <select id="singleProdGroup" style="padding:8px; border-radius:6px; border:1px solid #ccc;">
+                    <option value="Pride">Pride</option>
+                    <option value="Pacific">Pacific</option>
+                    <option value="Prime">Prime</option>
+                </select>
+                <input type="text" id="singleProdName" placeholder="আলাদাভাবে প্রোডাক্টের নাম লিখুন" style="padding:8px; border-radius:6px; border:1px solid #ccc; flex:1; min-width:220px;">
+                <button type="button" class="btn btn-add" style="margin-top:0;" onclick="addSingleProduct()">+ যোগ করুন</button>
+            </div>
+
+            <div style="margin-bottom:8px; display:flex; gap:8px; align-items:center;">
+                <label style="font-size:13px; font-weight:bold;">লিস্ট ফিল্টার:</label>
+                <select id="adminFilterGroup" onchange="renderAdminProducts()" style="padding:6px 10px; border-radius:6px; border:1px solid #ccc;">
+                    <option value="">সব গ্রুপ</option>
+                    <option value="Pride">Pride</option>
+                    <option value="Pacific">Pacific</option>
+                    <option value="Prime">Prime</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:8%;">#</th>
+                        <th style="width:20%;">গ্রুপ</th>
+                        <th style="width:60%;">প্রোডাক্টের নাম</th>
+                        <th style="width:12%;">বাদ</th>
+                    </tr>
+                </thead>
+                <tbody id="adminProductBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <div id="printTwoUpSheet" class="print-two-up-sheet" aria-hidden="true"></div>
+</div>
+
+<script>
+(function() {
+    var MEMO_KEY = 'rakin_dealer_rfl_memos_permanent';
+    var PROD_KEY = 'rakin_dealer_rfl_products_permanent';
+    var PIN_KEY  = 'rakin_dealer_rfl_pin_permanent';
+    var CUST_KEY = 'rakin_dealer_rfl_customers_permanent';
+
+    var DEFAULT_PRODUCTS = [
+        { group: 'Pride', name: 'RFL Bucket 20L' },
+        { group: 'Pacific', name: 'RFL Chair Classic' },
+        { group: 'Prime', name: 'RFL Mug Large' }
+    ];
+
+    var isAdminUnlocked = false;
+
+    function normalizeGroup(g) {
+        var s = String(g || '').trim().toLowerCase();
+        if (s === 'all' || s === 'সব' || s === 'সব গ্রুপ') return 'All';
+        if (s === 'pride') return 'Pride';
+        if (s === 'pacific') return 'Pacific';
+        if (s === 'prime') return 'Prime';
+        return '';
+    }
+
+    function initDate() {
+        var d = document.getElementById('memoDate');
+        if (d && !d.value) {
+            var now = new Date();
+            var m = String(now.getMonth() + 1).padStart(2, '0');
+            var day = String(now.getDate()).padStart(2, '0');
+            d.value = now.getFullYear() + '-' + m + '-' + day;
+        }
+    }
+
+    function getPin() {
+        try { return localStorage.getItem(PIN_KEY) || '1234'; }
+        catch (e) { return '1234'; }
+    }
+
+    // ===== CUSTOMER / PARTY SEARCHABLE DROPDOWN & AUTO-FILL =====
+    function getCustomers() {
+        var list = [];
+        try {
+            var raw = localStorage.getItem(CUST_KEY);
+            if (raw) list = JSON.parse(raw) || [];
+        } catch (e) { list = []; }
+
+        // Also pull unique customers from saved memos so old parties appear immediately
+        var memos = getMemos();
+        var map = {};
+        list.forEach(function(c) {
+            if (c && c.name) map[c.name.trim().toLowerCase()] = { name: c.name.trim(), phone: c.phone || '', address: c.address || '' };
+        });
+        memos.forEach(function(m) {
+            var n = String(m.customerName || '').trim();
+            if (!n) return;
+            var k = n.toLowerCase();
+            if (!map[k]) {
+                map[k] = { name: n, phone: m.customerPhone || '', address: m.customerAddress || '' };
+            } else {
+                if (!map[k].phone && m.customerPhone) map[k].phone = m.customerPhone;
+                if (!map[k].address && m.customerAddress) map[k].address = m.customerAddress;
+            }
+        });
+        return Object.keys(map).map(function(k) { return map[k]; }).sort(function(a, b) {
+            return a.name.localeCompare(b.name, 'bn');
+        });
+    }
+
+    function saveCustomer(name, phone, address) {
+        var n = String(name || '').trim();
+        if (!n) return;
+        var list = [];
+        try {
+            var raw = localStorage.getItem(CUST_KEY);
+            if (raw) list = JSON.parse(raw) || [];
+        } catch (e) { list = []; }
+
+        var idx = -1;
+        for (var i = 0; i < list.length; i++) {
+            if (String(list[i].name || '').trim().toLowerCase() === n.toLowerCase()) {
+                idx = i;
+                break;
+            }
+        }
+        var p = String(phone || '').trim();
+        var a = String(address || '').trim();
+        if (idx >= 0) {
+            list[idx] = {
+                name: n,
+                phone: p || list[idx].phone || '',
+                address: a || list[idx].address || ''
+            };
+        } else {
+            list.push({ name: n, phone: p, address: a });
+        }
+        try { localStorage.setItem(CUST_KEY, JSON.stringify(list)); } catch (e) {}
+        renderCustomerDatalist();
+    }
+
+    function renderCustomerDatalist() {
+        var dl = document.getElementById('customerList');
+        if (!dl) return;
+        var list = getCustomers();
+        dl.innerHTML = list.map(function(c) {
+            var meta = [c.address, c.phone].filter(Boolean).join(' | ');
+            return '<option value="' + escapeHtml(c.name) + '">' + escapeHtml(meta) + '</option>';
+        }).join('');
+    }
+
+    window.onCustomerSelectInput = function() {
+        var input = document.getElementById('customerName');
+        if (!input) return;
+        var val = String(input.value || '').trim().toLowerCase();
+        if (!val) return;
+        var list = getCustomers();
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].name.trim().toLowerCase() === val) {
+                var phoneEl = document.getElementById('customerPhone');
+                var addrEl = document.getElementById('customerAddress');
+                if (phoneEl && list[i].phone) phoneEl.value = list[i].phone;
+                if (addrEl && list[i].address) addrEl.value = list[i].address;
+                break;
+            }
+        }
+    };
+
+    var memoryProductsCache = null;
+
+    function readWindowBackup() {
+        try {
+            if (!window.name) return null;
+            var obj = JSON.parse(window.name);
+            if (obj && Array.isArray(obj.rakin_rfl_products)) return obj.rakin_rfl_products;
+        } catch (e) {}
+        return null;
+    }
+
+    function writeWindowBackup(list) {
+        try {
+            var obj = {};
+            try { obj = JSON.parse(window.name || '{}') || {}; } catch (e) { obj = {}; }
+            obj.rakin_rfl_products = list;
+            window.name = JSON.stringify(obj);
+        } catch (e) {}
+    }
+
+    function saveToIndexedDB(list) {
+        try {
+            if (!window.indexedDB) return;
+            var req = indexedDB.open('RakinRFL_DB', 1);
+            req.onupgradeneeded = function(e) {
+                var db = e.target.result;
+                if (!db.objectStoreNames.contains('store')) db.createObjectStore('store');
+            };
+            req.onsuccess = function(e) {
+                var db = e.target.result;
+                var tx = db.transaction('store', 'readwrite');
+                tx.objectStore('store').put(list, 'products');
+            };
+        } catch (e) {}
+    }
+
+    function restoreFromIndexedDB() {
+        try {
+            if (!window.indexedDB) return;
+            var req = indexedDB.open('RakinRFL_DB', 1);
+            req.onupgradeneeded = function(e) {
+                var db = e.target.result;
+                if (!db.objectStoreNames.contains('store')) db.createObjectStore('store');
+            };
+            req.onsuccess = function(e) {
+                var db = e.target.result;
+                var tx = db.transaction('store', 'readonly');
+                var getReq = tx.objectStore('store').get('products');
+                getReq.onsuccess = function() {
+                    var list = getReq.result;
+                    if (Array.isArray(list) && list.length) {
+                        var current = getProducts();
+                        var isOnlyDefault = current.length === DEFAULT_PRODUCTS.length &&
+                            current.every(function(p, i) { return p.name === DEFAULT_PRODUCTS[i].name; });
+                        if (isOnlyDefault) {
+                            memoryProductsCache = list.slice();
+                            try { localStorage.setItem(PROD_KEY, JSON.stringify(list)); } catch (err) {}
+                            writeWindowBackup(list);
+                            renderAdminProducts();
+                            refreshDropdowns();
+                        }
+                    }
+                };
+            };
+        } catch (e) {}
+    }
+
+    function normalizeProductList(parsed) {
+        if (!Array.isArray(parsed)) return null;
+        return parsed.map(function(item) {
+            if (typeof item === 'string') return { group: 'Pride', name: item.trim() };
+            return { group: normalizeGroup(item.group) || 'Pride', name: String(item.name || '').trim() };
+        }).filter(function(item) { return item.name; });
+    }
+
+    function getProducts() {
+        if (Array.isArray(memoryProductsCache)) return memoryProductsCache.slice();
+        var legacyKeys = [
+            PROD_KEY,
+            'rakin_dealer_rfl_products_v5_4',
+            'rakin_dealer_rfl_products_v5_2',
+            'rakin_dealer_rfl_products_v5_1',
+            'rakin_dealer_rfl_products_v5'
+        ];
+        try {
+            for (var i = 0; i < legacyKeys.length; i++) {
+                var raw = localStorage.getItem(legacyKeys[i]);
+                if (raw) {
+                    var norm = normalizeProductList(JSON.parse(raw));
+                    if (norm && norm.length) {
+                        memoryProductsCache = norm.slice();
+                        localStorage.setItem(PROD_KEY, JSON.stringify(norm));
+                        writeWindowBackup(norm);
+                        return norm.slice();
+                    }
+                }
+            }
+        } catch (e) {}
+
+        var winList = normalizeProductList(readWindowBackup());
+        if (winList && winList.length) {
+            memoryProductsCache = winList.slice();
+            return winList.slice();
+        }
+
+        memoryProductsCache = DEFAULT_PRODUCTS.slice();
+        try { localStorage.setItem(PROD_KEY, JSON.stringify(DEFAULT_PRODUCTS)); } catch (e) {}
+        writeWindowBackup(DEFAULT_PRODUCTS);
+        return DEFAULT_PRODUCTS.slice();
+    }
+
+    function updateProdCount() {
+        var el = document.getElementById('prodCount');
+        if (el) el.textContent = getProducts().length;
+    }
+
+    function setProducts(list) {
+        var clean = normalizeProductList(list) || [];
+        memoryProductsCache = clean.slice();
+        writeWindowBackup(clean);
+        saveToIndexedDB(clean);
+        updateProdCount();
+        try {
+            localStorage.setItem(PROD_KEY, JSON.stringify(clean));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    window.switchTab = function(tab) {
+        document.getElementById('memoPanel').classList.toggle('active', tab === 'memo');
+        document.getElementById('historyPanel').classList.toggle('active', tab === 'history');
+        document.getElementById('adminPanel').classList.toggle('active', tab === 'admin');
+
+        document.getElementById('tabMemoBtn').classList.toggle('active', tab === 'memo');
+        document.getElementById('tabHistoryBtn').classList.toggle('active', tab === 'history');
+        document.getElementById('tabAdminBtn').classList.toggle('active', tab === 'admin');
+
+        if (tab === 'history') renderHistory();
+        if (tab === 'admin') updateAdminView();
+    };
+
+    function updateAdminView() {
+        document.getElementById('adminLockView').style.display = isAdminUnlocked ? 'none' : 'block';
+        document.getElementById('adminContentView').style.display = isAdminUnlocked ? 'block' : 'none';
+        if (isAdminUnlocked) renderAdminProducts();
+    }
+
+    window.unlockAdmin = function() {
+        var val = (document.getElementById('adminPinInput').value || '').trim();
+        if (val === getPin()) {
+            isAdminUnlocked = true;
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('pinError').textContent = '';
+            updateAdminView();
+        } else {
+            document.getElementById('pinError').textContent = 'ভুল পিন! (ডিফল্ট: 1234)';
+        }
+    };
+
+    window.lockAdmin = function() {
+        isAdminUnlocked = false;
+        updateAdminView();
+    };
+
+    function showAdminStatus(msg) {
+        var el = document.getElementById('adminStatusMsg');
+        el.textContent = msg;
+        setTimeout(function() { el.textContent = ''; }, 3000);
+    }
+
+    window.addSingleProduct = function() {
+        var group = normalizeGroup(document.getElementById('singleProdGroup').value) || 'Pride';
+        var name = (document.getElementById('singleProdName').value || '').trim();
+        if (!name) return;
+        var list = getProducts();
+        var exists = list.some(function(p) { return p.group === group && p.name.toLowerCase() === name.toLowerCase(); });
+        if (!exists) list.push({ group: group, name: name });
+        setProducts(list);
+        document.getElementById('singleProdName').value = '';
+        showAdminStatus('[' + group + '] "' + name + '" যোগ হয়েছে।');
+        renderAdminProducts();
+        refreshDropdowns();
+    };
+
+    window.deleteProduct = function(group, name) {
+        var list = getProducts().filter(function(p) {
+            return !(p.group === group && p.name === name);
+        });
+        setProducts(list);
+        renderAdminProducts();
+        refreshDropdowns();
+    };
+
+    window.clearAllProducts = function() {
+        if (!confirm('সব প্রোডাক্ট মুছে ফেলতে চান?')) return;
+        setProducts([]);
+        renderAdminProducts();
+        refreshDropdowns();
+    };
+
+    function parseCSVLine(line) {
+        var out = [];
+        var cur = '';
+        var q = false;
+        for (var i = 0; i < line.length; i++) {
+            var c = line.charAt(i);
+            if (c === '"') {
+                q = !q;
+            } else if (c === ',' && !q) {
+                out.push(cur.trim());
+                cur = '';
+            } else {
+                cur += c;
+            }
+        }
+        out.push(cur.trim());
+        return out;
+    }
+
+    function parseRowToProduct(cols, defaultGroup, isFirstRow) {
+        var c0 = String((cols && cols[0]) || '').trim();
+        var c1 = String((cols && cols[1]) || '').trim();
+        if (!c0 && !c1) return null;
+        if (isFirstRow && /^(group|গ্রুপ)/i.test(c0) && /^(product|item|name|প্রোডাক্ট)/i.test(c1)) return null;
+        if (isFirstRow && !c1 && /^(product|item|name|প্রোডাক্ট)/i.test(c0)) return null;
+
+        var grp = normalizeGroup(c0);
+        var name = c1;
+        if (grp) {
+            name = c1;
+        } else {
+            grp = defaultGroup;
+            name = c0;
+        }
+        if (!name) return null;
+        return { group: grp, name: name };
+    }
+
+    window.importProductsFile = function(event) {
+        var file = event.target.files && event.target.files[0];
+        if (!file) return;
+        var lower = (file.name || '').toLowerCase();
+        var defaultGroup = normalizeGroup(document.getElementById('uploadDefaultGroup').value) || 'Pride';
+
+        function finishImport(imported) {
+            if (!imported || !imported.length) {
+                alert('ফাইলে কোনো প্রোডাক্ট পাওয়া যায়নি। 1ম কলামে Group ও 2য় কলামে Product Name রাখুন।');
+                event.target.value = '';
+                return;
+            }
+            var existing = getProducts();
+            imported.forEach(function(item) {
+                var dup = existing.some(function(p) {
+                    return p.group === item.group && p.name.toLowerCase() === item.name.toLowerCase();
+                });
+                if (!dup) existing.push(item);
+            });
+            var savedOk = setProducts(existing);
+            var totalNow = getProducts().length;
+            showAdminStatus(
+                imported.length + 'টি প্রোডাক্ট লোড হয়েছে! (মোট: ' + totalNow + 'টি)' +
+                (savedOk ? '' : ' — ব্রাউজার localStorage ব্লক থাকায় ব্যাকআপ মেমরিতে রাখা হয়েছে।')
+            );
+            renderAdminProducts();
+            refreshDropdowns();
+            event.target.value = '';
+        }
+
+        if (lower.endsWith('.xlsx') || lower.endsWith('.xls')) {
+            if (typeof XLSX === 'undefined') {
+                alert('এক্সেল রিডার লোড হয়নি। ইন্টারনেট সংযোগ চেক করে CSV হিসেবে আপলোড করুন।');
+                event.target.value = '';
+                return;
+            }
+            var readerX = new FileReader();
+            readerX.onload = function(e) {
+                try {
+                    var data = new Uint8Array(e.target.result);
+                    var wb = XLSX.read(data, { type: 'array' });
+                    var firstSheet = wb.Sheets[wb.SheetNames[0]];
+                    var rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+                    var imported = [];
+                    for (var idx = 0; idx < rows.length; idx++) {
+                        var parsed = parseRowToProduct(rows[idx], defaultGroup, idx === 0);
+                        if (parsed) imported.push(parsed);
+                    }
+                    finishImport(imported);
+                } catch (err) {
+                    alert('XLSX ফাইল পড়তে সমস্যা হয়েছে।');
+                    event.target.value = '';
+                }
+            };
+            readerX.readAsArrayBuffer(file);
+            return;
+        }
+
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var text = String(e.target.result || '');
+            if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+            if (/^PK\x03\x04/.test(text)) {
+                alert('এটি একটি ZIP/XLSX ফাইল। দয়া করে .xlsx ফাইল (ইন্টারনেট চালু থাকলে) অথবা CSV (UTF-8) আপলোড করুন।');
+                event.target.value = '';
+                return;
+            }
+            var rawLines = text.split(/\r?\n/);
+            var imported = [];
+            for (var idx = 0; idx < rawLines.length; idx++) {
+                var line = rawLines[idx].trim();
+                if (!line) continue;
+                var parsed = parseRowToProduct(parseCSVLine(line), defaultGroup, idx === 0);
+                if (parsed) imported.push(parsed);
+            }
+            finishImport(imported);
+        };
+        reader.readAsText(file, 'UTF-8');
+    };
+
+    window.downloadSampleCSV = function() {
+        var csv = '\uFEFFGroup,Product Name\nPride,RFL Bucket 20L\nPacific,RFL Chair Classic\nPrime,RFL Mug Large\n';
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'rfl-products-by-group-sample.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+    };
+
+    function renderAdminProducts() {
+        var filterGrp = document.getElementById('adminFilterGroup') ? document.getElementById('adminFilterGroup').value : '';
+        var list = getProducts().filter(function(p) { return !filterGrp || p.group === filterGrp; });
+        var tbody = document.getElementById('adminProductBody');
+        if (!list.length) {
+            tbody.innerHTML = '<tr><td colspan="4">কোনো প্রোডাক্ট নেই।</td></tr>';
+            return;
+        }
+        tbody.innerHTML = list.map(function(p, i) {
+            var gEsc = escapeHtml(p.group).replace(/'/g, '&#39;');
+            var nEsc = escapeHtml(p.name).replace(/'/g, '&#39;');
+            return '<tr>' +
+                '<td>' + (i + 1) + '</td>' +
+                '<td><b>' + escapeHtml(p.group) + '</b></td>' +
+                '<td style="text-align:left;">' + escapeHtml(p.name) + '</td>' +
+                '<td><button type="button" class="btn btn-del" onclick="deleteProduct(\'' + gEsc + '\', \'' + nEsc + '\')">মুছুন</button></td>' +
+                '</tr>';
+        }).join('');
+    }
+
+    function getProductQuery() {
+        var el = document.getElementById('productSearchInput');
+        return el ? String(el.value || '').trim().toLowerCase() : '';
+    }
+
+    function buildOptions(selectedKey) {
+        var currentGroup = normalizeGroup(document.getElementById('groupSelect').value) || 'All';
+        var query = getProductQuery();
+        var allProds = getProducts();
+        var list = allProds.filter(function(p) {
+            var key = p.group + '::' + p.name;
+            var isSelected = selectedKey && (key === selectedKey || p.name === selectedKey);
+            if (currentGroup !== 'All' && p.group !== currentGroup && !isSelected) return false;
+            if (!query) return true;
+            return p.name.toLowerCase().indexOf(query) !== -1 || p.group.toLowerCase().indexOf(query) !== -1 || isSelected;
+        });
+        var grpLabel = currentGroup === 'All' ? 'All (সব গ্রুপ)' : (currentGroup + ' গ্রুপ');
+        var label = query
+            ? ('-- ' + grpLabel + '-এ "' + query + '" (' + list.length + 'টি) --')
+            : ('-- ' + grpLabel + '-এর পণ্য সিলেক্ট করুন --');
+        var html = '<option value="">' + escapeHtml(label) + '</option>';
+        for (var i = 0; i < list.length; i++) {
+            var p = list[i];
+            var key = p.group + '::' + p.name;
+            var display = currentGroup === 'All' ? ('[' + p.group + '] ' + p.name) : p.name;
+            var sel = (selectedKey && (key === selectedKey || p.name === selectedKey)) ? ' selected' : '';
+            html += '<option value="' + escapeHtml(key) + '" data-group="' + escapeHtml(p.group) + '" data-name="' + escapeHtml(p.name) + '"' + sel + '>' + escapeHtml(display) + '</option>';
+        }
+        return html;
+    }
+
+    function refreshDropdowns() {
+        var rows = document.querySelectorAll('#itemBody tr');
+        for (var i = 0; i < rows.length; i++) {
+            var sel = rows[i].querySelector('.item-select');
+            var cur = sel.value;
+            sel.innerHTML = buildOptions(cur);
+        }
+    }
+
+    window.filterProductDropdowns = function() {
+        refreshDropdowns();
+    };
+
+    window.clearProductSearch = function() {
+        var el = document.getElementById('productSearchInput');
+        if (el) el.value = '';
+        refreshDropdowns();
+    };
+
+    window.addRow = function(item) {
+        item = item || { name: '', qty: 1, rate: '' };
+        var tbody = document.getElementById('itemBody');
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+            '<td class="sl">' + (tbody.rows.length + 1) + '</td>' +
+            '<td><select class="item-select">' + buildOptions(item.name) + '</select></td>' +
+            '<td><input type="number" class="qty" value="' + (item.qty || 1) + '" min="1" oninput="calculateTotal()"></td>' +
+            '<td><input type="number" class="rate" value="' + (item.rate !== undefined ? item.rate : '') + '" min="0" step="any" placeholder="দর লিখুন" oninput="calculateTotal()"></td>' +
+            '<td class="line-total">0.00</td>' +
+            '<td class="no-print"><button type="button" class="btn btn-del" onclick="removeRow(this)">X</button></td>';
+        tbody.appendChild(tr);
+        calculateTotal();
+    };
+
+    window.removeRow = function(btn) {
+        var tr = btn.closest('tr');
+        if (tr) tr.remove();
+        var rows = document.querySelectorAll('#itemBody tr');
+        for (var i = 0; i < rows.length; i++) rows[i].querySelector('.sl').textContent = i + 1;
+        calculateTotal();
+    };
+
+    window.calculateTotal = function() {
+        var subTotal = 0;
+        var rows = document.querySelectorAll('#itemBody tr');
+        for (var i = 0; i < rows.length; i++) {
+            var qty = parseFloat(rows[i].querySelector('.qty').value) || 0;
+            var rate = parseFloat(rows[i].querySelector('.rate').value) || 0;
+            var line = qty * rate;
+            rows[i].querySelector('.line-total').textContent = line.toFixed(2);
+            subTotal += line;
+        }
+        var discount = parseFloat(document.getElementById('discount').value) || 0;
+        var prevDue = parseFloat(document.getElementById('prevDue').value) || 0;
+        var paid = parseFloat(document.getElementById('paidAmount').value) || 0;
+        var netTotal = Math.max(0, subTotal - discount);
+        var grandDue = netTotal + prevDue - paid;
+        document.getElementById('subTotal').textContent = subTotal.toFixed(2);
+        document.getElementById('netTotal').textContent = netTotal.toFixed(2);
+        document.getElementById('grandDue').textContent = grandDue.toFixed(2);
+    };
+
+    function getMemos() {
+        try { return JSON.parse(localStorage.getItem(MEMO_KEY) || '[]'); }
+        catch (e) { return []; }
+    }
+
+    function setMemos(memos) {
+        try { localStorage.setItem(MEMO_KEY, JSON.stringify(memos)); }
+        catch (e) {}
+        document.getElementById('savedCount').textContent = memos.length;
+    }
+
+    function collectMemo() {
+        var items = [];
+        var rows = document.querySelectorAll('#itemBody tr');
+        for (var i = 0; i < rows.length; i++) {
+            var sel = rows[i].querySelector('.item-select');
+            var rawVal = sel.value;
+            var opt = sel.options[sel.selectedIndex];
+            var itemGroup = (opt && opt.getAttribute('data-group')) || document.getElementById('groupSelect').value;
+            var name = (opt && opt.getAttribute('data-name')) || rawVal;
+            var qty = parseFloat(rows[i].querySelector('.qty').value) || 0;
+            var rate = parseFloat(rows[i].querySelector('.rate').value) || 0;
+            if (name) items.push({ group: itemGroup, name: name, qty: qty, rate: rate, total: qty * rate });
+        }
+        return {
+            id: Date.now(),
+            dealer: 'ডিলার আর এফ এল প্লাষ্টিক লিমিটেড',
+            group: document.getElementById('groupSelect').value,
+            date: document.getElementById('memoDate').value,
+            customerName: (document.getElementById('customerName').value || '').trim(),
+            customerPhone: (document.getElementById('customerPhone').value || '').trim(),
+            customerAddress: (document.getElementById('customerAddress').value || '').trim(),
+            discount: parseFloat(document.getElementById('discount').value) || 0,
+            prevDue: parseFloat(document.getElementById('prevDue').value) || 0,
+            paidAmount: parseFloat(document.getElementById('paidAmount').value) || 0,
+            netTotal: parseFloat(document.getElementById('netTotal').textContent) || 0,
+            grandDue: parseFloat(document.getElementById('grandDue').textContent) || 0,
+            items: items
+        };
+    }
+
+    window.saveMemo = function() {
+        var memo = collectMemo();
+        if (!memo.customerName) { alert('কাস্টমার বা দোকানের নাম লিখুন।'); return; }
+        if (!memo.items.length) { alert('অন্তত একটি পণ্য সিলেক্ট করুন।'); return; }
+        saveCustomer(memo.customerName, memo.customerPhone, memo.customerAddress);
+        var memos = getMemos();
+        memos.unshift(memo);
+        setMemos(memos);
+        var status = document.getElementById('statusMsg');
+        status.textContent = 'মেমো সেভ হয়েছে!';
+        setTimeout(function() { status.textContent = ''; }, 2500);
+    };
+
+    window.loadMemo = function(id) {
+        var memo = getMemos().find(function(m) { return m.id === id; });
+        if (!memo) return;
+        document.getElementById('groupSelect').value = memo.group;
+        document.getElementById('memoDate').value = memo.date;
+        document.getElementById('customerName').value = memo.customerName;
+        document.getElementById('customerPhone').value = memo.customerPhone;
+        document.getElementById('customerAddress').value = memo.customerAddress;
+        document.getElementById('discount').value = memo.discount;
+        document.getElementById('prevDue').value = memo.prevDue;
+        document.getElementById('paidAmount').value = memo.paidAmount;
+        var tbody = document.getElementById('itemBody');
+        tbody.innerHTML = '';
+        var list = (memo.items && memo.items.length) ? memo.items : [{ name: '', qty: 1, rate: '' }];
+        for (var i = 0; i < list.length; i++) {
+            var it = list[i];
+            var key = it.name ? ((it.group || memo.group || 'Pride') + '::' + it.name) : '';
+            addRow({ name: key, qty: it.qty, rate: it.rate });
+        }
+        calculateTotal();
+        switchTab('memo');
+    };
+
+    window.deleteMemo = function(id) {
+        if (!confirm('মেমোটি মুছে ফেলতে চান?')) return;
+        setMemos(getMemos().filter(function(m) { return m.id !== id; }));
+        renderHistory();
+    };
+
+    function renderHistory() {
+        var grp = document.getElementById('filterGroup').value;
+        var memos = getMemos().filter(function(m) { return !grp || m.group === grp; });
+        var tbody = document.getElementById('historyBody');
+        if (!memos.length) {
+            tbody.innerHTML = '<tr><td colspan="6">কোনো মেমো নেই।</td></tr>';
+            return;
+        }
+        tbody.innerHTML = memos.map(function(m) {
+            return '<tr>' +
+                '<td>' + escapeHtml(m.date) + '</td>' +
+                '<td>' + escapeHtml(m.group) + '</td>' +
+                '<td>' + escapeHtml(m.customerName) + '</td>' +
+                '<td>' + Number(m.netTotal).toFixed(2) + '৳</td>' +
+                '<td>' + Number(m.grandDue).toFixed(2) + '৳</td>' +
+                '<td>' +
+                '<button type="button" class="btn btn-print" style="padding:4px 8px; font-size:12px;" onclick="loadMemo(' + m.id + ')">খুলুন</button> ' +
+                '<button type="button" class="btn btn-del" onclick="deleteMemo(' + m.id + ')">মুছুন</button>' +
+                '</td></tr>';
+        }).join('');
+    }
+
+    window.exportMemosCSV = function() {
+        var memos = getMemos();
+        if (!memos.length) { alert('এক্সপোর্ট করার মতো মেমো নেই।'); return; }
+        var headers = ['Date', 'Dealer', 'Group', 'Customer', 'Phone', 'Address', 'Net Total', 'Paid', 'Grand Due'];
+        var rows = memos.map(function(m) {
+            return [m.date, m.dealer, m.group, m.customerName, m.customerPhone, m.customerAddress, m.netTotal, m.paidAmount, m.grandDue]
+                .map(function(v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }).join(',');
+        });
+        var csv = '\uFEFF' + [headers.join(',')].concat(rows).join('\n');
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'rakin-dealer-rfl-memos.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+    };
+
+    function buildMemoPicContainer() {
+        var memo = collectMemo();
+        var wrap = document.createElement('div');
+        wrap.style.position = 'fixed';
+        wrap.style.left = '-9999px';
+        wrap.style.top = '0';
+        wrap.style.width = '780px';
+        wrap.style.background = '#ffffff';
+        wrap.style.padding = '24px';
+        wrap.style.color = '#222';
+        wrap.style.fontFamily = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+        wrap.style.border = '2px solid #0d6efd';
+        wrap.style.borderRadius = '10px';
+
+        var rowsHtml = '';
+        if (!memo.items.length) {
+            rowsHtml = '<tr><td colspan="5" style="padding:10px;border:1px solid #ddd;text-align:center;">কোনো পণ্য নির্বাচন করা হয়নি</td></tr>';
+        } else {
+            for (var i = 0; i < memo.items.length; i++) {
+                var it = memo.items[i];
+                var label = (memo.group === 'All' && it.group) ? ('[' + escapeHtml(it.group) + '] ' + escapeHtml(it.name)) : escapeHtml(it.name);
+                rowsHtml += '<tr>' +
+                    '<td style="padding:7px;border:1px solid #ddd;text-align:center;">' + (i + 1) + '</td>' +
+                    '<td style="padding:7px;border:1px solid #ddd;text-align:left;">' + label + '</td>' +
+                    '<td style="padding:7px;border:1px solid #ddd;text-align:center;">' + it.qty + '</td>' +
+                    '<td style="padding:7px;border:1px solid #ddd;text-align:right;">' + Number(it.rate).toFixed(2) + '</td>' +
+                    '<td style="padding:7px;border:1px solid #ddd;text-align:right;font-weight:bold;">' + Number(it.total).toFixed(2) + '</td>' +
+                    '</tr>';
+            }
+        }
+
+        wrap.innerHTML =
+            '<div style="text-align:center;border-bottom:2px solid #0d6efd;padding-bottom:10px;margin-bottom:14px;">' +
+                '<div style="font-size:24px;font-weight:bold;color:#0d6efd;">মেসার্স রাকিন এন্টারপ্রাইস</div>' +
+                '<div style="font-size:13px;color:#444;margin-top:3px;">প্রোঃ মোঃ পারভেজ মোশারফ (রিপন) | মোবাঃ ০১৭৫০৬৪৫৩০৯</div>' +
+                '<div style="font-size:13px;color:#444;">খলিলগঞ্জ বাজার, আর কে রোড, কুড়িগ্রাম সদর, কুড়িগ্রাম</div>' +
+                '<div style="display:inline-block;background:#0d6efd;color:#fff;padding:3px 14px;border-radius:16px;font-size:12px;font-weight:bold;margin-top:6px;">ডিলার আর এফ এল প্লাষ্টিক লিমিটেড</div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:13px;margin-bottom:12px;background:#f8f9fa;padding:10px;border-radius:6px;">' +
+                '<div><b>কাস্টমার:</b> ' + escapeHtml(memo.customerName || '-') + '</div>' +
+                '<div><b>তারিখ:</b> ' + escapeHtml(memo.date || '-') + '</div>' +
+                '<div><b>মোবাইল:</b> ' + escapeHtml(memo.customerPhone || '-') + '</div>' +
+                '<div><b>গ্রুপ:</b> ' + escapeHtml(memo.group || 'All') + '</div>' +
+                '<div style="grid-column:1/-1;"><b>ঠিকানা:</b> ' + escapeHtml(memo.customerAddress || '-') + '</div>' +
+            '</div>' +
+            '<table style="width:100%;border-collapse:collapse;font-size:13px;">' +
+                '<thead><tr style="background:#eef4ff;">' +
+                    '<th style="padding:7px;border:1px solid #ddd;width:6%;">#</th>' +
+                    '<th style="padding:7px;border:1px solid #ddd;text-align:left;">পণ্য</th>' +
+                    '<th style="padding:7px;border:1px solid #ddd;width:12%;">পরিমাণ</th>' +
+                    '<th style="padding:7px;border:1px solid #ddd;width:16%;">দর (৳)</th>' +
+                    '<th style="padding:7px;border:1px solid #ddd;width:18%;">মোট (৳)</th>' +
+                '</tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+            '<div style="display:flex;justify-content:flex-end;margin-top:12px;">' +
+                '<table style="width:300px;border-collapse:collapse;font-size:13px;">' +
+                    '<tr><td style="padding:5px;border:1px solid #ddd;">ছাড়:</td><td style="padding:5px;border:1px solid #ddd;text-align:right;">' + Number(memo.discount).toFixed(2) + '৳</td></tr>' +
+                    '<tr><td style="padding:5px;border:1px solid #ddd;font-weight:bold;">নিট বিল:</td><td style="padding:5px;border:1px solid #ddd;text-align:right;font-weight:bold;">' + Number(memo.netTotal).toFixed(2) + '৳</td></tr>' +
+                    '<tr><td style="padding:5px;border:1px solid #ddd;">আগের বাকি:</td><td style="padding:5px;border:1px solid #ddd;text-align:right;">' + Number(memo.prevDue).toFixed(2) + '৳</td></tr>' +
+                    '<tr><td style="padding:5px;border:1px solid #ddd;">নগদ জমা:</td><td style="padding:5px;border:1px solid #ddd;text-align:right;">' + Number(memo.paidAmount).toFixed(2) + '৳</td></tr>' +
+                    '<tr style="background:#fff0f6;color:#d63384;font-weight:bold;"><td style="padding:6px;border:1px solid #ddd;">মোট বাকি:</td><td style="padding:6px;border:1px solid #ddd;text-align:right;">' + Number(memo.grandDue).toFixed(2) + '৳</td></tr>' +
+                '</table>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;margin-top:36px;font-size:12px;color:#444;">' +
+                '<div>ক্রেতার স্বাক্ষর</div>' +
+                '<div>গ্রুপ SR স্বাক্ষর</div>' +
+                '<div>কর্তৃপক্ষের স্বাক্ষর</div>' +
+            '</div>';
+
+        document.body.appendChild(wrap);
+        return { wrap: wrap, memo: memo };
+    }
+
+    window.shareMemoPic = function() {
+        var status = document.getElementById('statusMsg');
+        if (typeof html2canvas === 'undefined') {
+            alert('মেমো পিক তৈরির লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ চেক করে প্রিন্ট/PDF ব্যবহার করুন।');
+            return;
+        }
+        status.textContent = 'মেমো পিক তৈরি হচ্ছে...';
+        var built = buildMemoPicContainer();
+        html2canvas(built.wrap, { scale: 2, backgroundColor: '#ffffff' }).then(function(canvas) {
+            if (built.wrap && built.wrap.parentNode) built.wrap.parentNode.removeChild(built.wrap);
+            canvas.toBlob(function(blob) {
+                if (!blob) {
+                    status.textContent = '';
+                    alert('ছবি তৈরি করা যায়নি।');
+                    return;
+                }
+                var safeName = (built.memo.customerName || 'memo').replace(/[^a-zA-Z0-9_-]+/g, '_');
+                var fileName = 'rakin-memo-' + safeName + '-' + (built.memo.date || 'today') + '.png';
+                var file = new File([blob], fileName, { type: 'image/png' });
+
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    navigator.share({
+                        title: 'মেসার্স রাকিন এন্টারপ্রাইস - মেমো',
+                        text: 'কাস্টমার: ' + (built.memo.customerName || '') + ' | নিট বিল: ' + Number(built.memo.netTotal).toFixed(2) + '৳',
+                        files: [file]
+                    }).then(function() {
+                        status.textContent = 'মেমো পিক শেয়ার হয়েছে!';
+                        setTimeout(function() { status.textContent = ''; }, 2500);
+                    }).catch(function() {
+                        status.textContent = '';
+                    });
+                } else {
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileName;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    status.textContent = 'মেমো পিক (PNG) ডাউনলোড হয়েছে!';
+                    setTimeout(function() { status.textContent = ''; }, 2500);
+                }
+            }, 'image/png');
+        }).catch(function() {
+            if (built.wrap && built.wrap.parentNode) built.wrap.parentNode.removeChild(built.wrap);
+            status.textContent = '';
+            alert('মেমো পিক তৈরি করতে সমস্যা হয়েছে।');
+        });
+    };
+
+    function buildSingleHalfHtml(memo, copyLabel) {
+        var rowsHtml = '';
+        var items = memo.items || [];
+        var maxRows = Math.min(items.length, 9);
+        for (var i = 0; i < maxRows; i++) {
+            var it = items[i];
+            var label = (memo.group === 'All' && it.group) ? ('[' + escapeHtml(it.group) + '] ' + escapeHtml(it.name)) : escapeHtml(it.name);
+            rowsHtml += '<tr>' +
+                '<td style="width:6%;">' + (i + 1) + '</td>' +
+                '<td style="text-align:left;">' + label + '</td>' +
+                '<td style="width:11%;">' + it.qty + '</td>' +
+                '<td style="width:14%;text-align:right;">' + Number(it.rate).toFixed(2) + '</td>' +
+                '<td style="width:16%;text-align:right;font-weight:bold;">' + Number(it.total).toFixed(2) + '</td>' +
+                '</tr>';
+        }
+        if (items.length > 9) {
+            rowsHtml += '<tr><td colspan="5" style="text-align:left;font-style:italic;">+ আরও ' + (items.length - 9) + 'টি পণ্য (পূর্ণ লিস্টের জন্য PDF/Pic দেখুন)</td></tr>';
+        }
+        if (!rowsHtml) {
+            rowsHtml = '<tr><td colspan="5">কোনো পণ্য নির্বাচন করা হয়নি</td></tr>';
+        }
+
+        return '<div class="memo-half">' +
+            '<div>' +
+                '<div class="half-header">' +
+                    '<h2>মেসার্স রাকিন এন্টারপ্রাইস <span style="font-size:10px;font-weight:normal;color:#555;">(' + copyLabel + ')</span></h2>' +
+                    '<p>প্রোঃ মোঃ পারভেজ মোশারফ (রিপন) | মোবাঃ ০১৭৫০৬৪৫৩০৯ | খলিলগঞ্জ বাজার, আর কে রোড, কুড়িগ্রাম সদর, কুড়িগ্রাম</p>' +
+                    '<p><b>ডিলার আর এফ এল প্লাষ্টিক লিমিটেড</b></p>' +
+                '</div>' +
+                '<div class="half-meta">' +
+                    '<div><b>কাস্টমার:</b> ' + escapeHtml(memo.customerName || '-') + '</div>' +
+                    '<div><b>তারিখ:</b> ' + escapeHtml(memo.date || '-') + '</div>' +
+                    '<div><b>গ্রুপ:</b> ' + escapeHtml(memo.group || 'All') + '</div>' +
+                    '<div><b>ঠিকানা:</b> ' + escapeHtml(memo.customerAddress || '-') + '</div>' +
+                    '<div><b>মোবাঃ</b> ' + escapeHtml(memo.customerPhone || '-') + '</div>' +
+                    '<div><b>মেমো:</b> A5 (2-in-1)</div>' +
+                '</div>' +
+                '<table class="half-table">' +
+                    '<thead><tr><th>#</th><th style="text-align:left;">পণ্য</th><th>পরিমাণ</th><th>দর (৳)</th><th>মোট (৳)</th></tr></thead>' +
+                    '<tbody>' + rowsHtml + '</tbody>' +
+                '</table>' +
+            '</div>' +
+            '<div class="half-bottom">' +
+                '<div class="half-signs">' +
+                    '<div>ক্রেতার স্বাক্ষর</div>' +
+                    '<div>SR স্বাক্ষর</div>' +
+                    '<div>কর্তৃপক্ষ</div>' +
+                '</div>' +
+                '<table class="half-summary">' +
+                    '<tr><td>ছাড়</td><td>' + Number(memo.discount).toFixed(2) + '৳</td></tr>' +
+                    '<tr><td>নিট বিল</td><td><b>' + Number(memo.netTotal).toFixed(2) + '৳</b></td></tr>' +
+                    '<tr><td>আগের বাকি</td><td>' + Number(memo.prevDue).toFixed(2) + '৳</td></tr>' +
+                    '<tr><td>নগদ জমা</td><td>' + Number(memo.paidAmount).toFixed(2) + '৳</td></tr>' +
+                    '<tr style="background:#fff0f6;color:#d63384;"><td>মোট বাকি</td><td><b>' + Number(memo.grandDue).toFixed(2) + '৳</b></td></tr>' +
+                '</table>' +
+            '</div>' +
+        '</div>';
+    }
+
+    function prepareTwoUpPrintSheet() {
+        var sheet = document.getElementById('printTwoUpSheet');
+        if (!sheet) return '';
+        var memo = collectMemo();
+        var content =
+            buildSingleHalfHtml(memo, 'অফিস কপি / ১ম মেমো') +
+            '<div class="cut-divider"><span>✂ এখানে কাটুন (A4 ÷ 2 = A5)</span></div>' +
+            buildSingleHalfHtml(memo, 'গ্রাহক কপি / ২য় মেমো');
+        sheet.innerHTML = content;
+        return content;
+    }
+
+    window.printMemoTwoUp = function() {
+        var content = prepareTwoUpPrintSheet();
+        var status = document.getElementById('statusMsg');
+        try {
+            window.print();
+        } catch (e) {}
+
+        setTimeout(function() {
+            try {
+                var w = window.open('', '_blank', 'width=820,height=1050');
+                if (w && w.document) {
+                    w.document.open();
+                    w.document.write(
+                        '<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>মেমো প্রিন্ট (A4 - ২টি)</title>' +
+                        '<style>' +
+                        '@page{size:A4 portrait;margin:6mm;}' +
+                        'body{font-family:"Segoe UI",Tahoma,sans-serif;margin:0;padding:0;color:#222;}' +
+                        '.memo-half{border:1px solid #0d6efd;border-radius:5px;padding:4mm 5mm;margin-bottom:3mm;box-sizing:border-box;page-break-inside:avoid;}' +
+                        '.cut-divider{border-top:1.5px dashed #555;margin:3mm 0;text-align:center;font-size:10px;color:#555;}' +
+                        '.cut-divider span{background:#fff;padding:0 6px;position:relative;top:-7px;}' +
+                        '.half-header{text-align:center;border-bottom:1.5px solid #0d6efd;padding-bottom:3px;margin-bottom:4px;}' +
+                        '.half-header h2{margin:0;font-size:15px;color:#0d6efd;}' +
+                        '.half-header p{margin:1px 0;font-size:10px;}' +
+                        '.half-meta{display:grid;grid-template-columns:1.3fr 1fr 0.9fr;gap:2px 8px;font-size:10px;background:#f8f9fa;padding:4px 6px;border-radius:4px;margin-bottom:4px;}' +
+                        '.half-table{width:100%;border-collapse:collapse;font-size:10px;}' +
+                        '.half-table th,.half-table td{border:1px solid #bbb;padding:3px 4px;text-align:center;}' +
+                        '.half-table th{background:#eef4ff;}' +
+                        '.half-bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px;gap:10px;}' +
+                        '.half-signs{display:flex;gap:14px;font-size:10px;}' +
+                        '.half-summary{width:195px;border-collapse:collapse;font-size:10px;}' +
+                        '.half-summary td{border:1px solid #bbb;padding:2px 5px;text-align:right;}' +
+                        '.half-summary td:first-child{text-align:left;font-weight:bold;}' +
+                        '</style></head><body>' + content +
+                        '<script>setTimeout(function(){window.print();},250);<\/script></body></html>'
+                    );
+                    w.document.close();
+                } else if (status) {
+                    status.textContent = 'পপ-আপ ব্লক থাকলে ব্রাউজারের মেনু থেকে Print বা "মেমো পিক শেয়ার" দিন।';
+                }
+            } catch (err) {
+                if (status) status.textContent = 'প্রিন্ট ডায়ালগ খুলতে না পারলে "মেমো পিক শেয়ার" ব্যবহার করুন।';
+            }
+        }, 120);
+    };
+
+    window.addEventListener('beforeprint', prepareTwoUpPrintSheet);
+
+    window.sendWhatsApp = function() {
+        var memo = collectMemo();
+        var phone = memo.customerPhone.replace(/\D/g, '');
+        var itemsText = '';
+        for (var i = 0; i < memo.items.length; i++) {
+            var it = memo.items[i];
+            var gTag = it.group ? ('[' + it.group + '] ') : '';
+            itemsText += (i + 1) + '. ' + gTag + it.name + ' (' + it.qty + ' x ' + it.rate + ') = ' + it.total.toFixed(2) + '৳\n';
+        }
+        var msg = '*মেসার্স রাকিন এন্টারপ্রাইস*\nডিলার আর এফ এল প্লাষ্টিক লিমিটেড\nগ্রুপ: ' + memo.group + ' | তারিখ: ' + memo.date +
+            '\nকাস্টমার: ' + (memo.customerName || 'কাস্টমার') + '\n--------------------\n' + itemsText +
+            '--------------------\nনিট বিল: ' + memo.netTotal.toFixed(2) + '৳\nজমা: ' + memo.paidAmount.toFixed(2) +
+            '৳\n*মোট বাকি: ' + memo.grandDue.toFixed(2) + '৳*';
+        var waUrl = phone ? ('https://wa.me/88' + phone + '?text=' + encodeURIComponent(msg)) : ('https://wa.me/?text=' + encodeURIComponent(msg));
+        window.open(waUrl, '_blank');
+    };
+
+    window.resetForm = function() {
+        if (!confirm('নতুন মেমো শুরু করতে চান?')) return;
+        document.getElementById('customerName').value = '';
+        document.getElementById('customerPhone').value = '';
+        document.getElementById('customerAddress').value = '';
+        document.getElementById('discount').value = 0;
+        document.getElementById('prevDue').value = 0;
+        document.getElementById('paidAmount').value = 0;
+        document.getElementById('itemBody').innerHTML = '';
+        addRow();
+        calculateTotal();
+    };
+
+    window.exportProductsCSV = function() {
+        var list = getProducts();
+        var rows = list.map(function(p) {
+            return [p.group, p.name].map(function(v) {
+                return '"' + String(v || '').replace(/"/g, '""') + '"';
+            }).join(',');
+        });
+        var csv = '\uFEFFGroup,Product Name\n' + rows.join('\n');
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'rakin-rfl-all-products.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+    };
+
+    window.exportProductsBackupJSON = function() {
+        var list = getProducts();
+        var blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'rakin-rfl-products-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+    };
+
+    window.importProductsBackupJSON = function(event) {
+        var file = event.target.files && event.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                var parsed = JSON.parse(String(e.target.result || '[]'));
+                var norm = normalizeProductList(parsed);
+                if (!norm || !norm.length) { alert('JSON ফাইলে প্রোডাক্ট পাওয়া যায়নি।'); return; }
+                setProducts(norm);
+                showAdminStatus(norm.length + 'টি প্রোডাক্ট রিস্টোর হয়েছে!');
+                renderAdminProducts();
+                refreshDropdowns();
+            } catch (err) {
+                alert('সঠিক JSON ব্যাকআপ ফাইল দিন।');
+            }
+            event.target.value = '';
+        };
+        reader.readAsText(file, 'UTF-8');
+    };
+
+    restoreFromIndexedDB();
+    updateProdCount();
+    initDate();
+    document.getElementById('savedCount').textContent = getMemos().length;
+    renderCustomerDatalist();
+    calculateTotal();
+})();
+</script>
+
+</body>
+</html>
